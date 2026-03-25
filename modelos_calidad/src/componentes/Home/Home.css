@@ -3,16 +3,19 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    width: auto;
-    height: auto;
+    width: 100%;
+    min-height: 100vh;
     gap: 20px;
+    padding: 20px 16px 32px;
+    box-sizing: border-box;
 }
 .containerButtons{
     display: flex;
     flex-direction: row;
     gap: 20px;
-    width: 1200px;
-    height: 500px;
+    width: 100%;
+    max-width: 1200px;
+    min-height: 500px;
 }
 .button1{
     display: flex;
@@ -20,11 +23,14 @@
     justify-content: center;
     align-items: center;
     width: 30%;
-    height: 100%;
+    min-height: 100%;
     border-radius: 20px;
     border-bottom: 5px solid #ffffff;
     background: linear-gradient(to bottom, #052c65 0%, #145eb5 35%, #a8d1ff 80%, #ffffff 100%);
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    padding: 20px;
+    box-sizing: border-box;
+    cursor: pointer;
 }
 .button1:hover{
     transform: scale(1.02);
@@ -32,8 +38,8 @@
 .containerButtons2{
     display: flex;
     flex-wrap: wrap;
-    width: 80%;
-    height: 100%;
+    width: 70%;
+    min-height: 100%;
     gap: 20px;
 }
 .button{
@@ -42,10 +48,13 @@
     justify-content: center;
     align-items: center;
     width: 48%;
-    height: 47%;
+    min-height: 240px;
     border-bottom: 5px solid #ffffff;
     border-radius: 20px;
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    padding: 16px;
+    box-sizing: border-box;
+    cursor: pointer;
 }
 .button:hover{
     transform: scale(1.02);
@@ -54,19 +63,86 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    width: 1200px;
-    height: 170px;
+    width: 100%;
+    max-width: 1200px;
+    min-height: 170px;
     background: linear-gradient(to bottom, #000000 0%, #1a0a05 70%, #2e1109 100%);
     border-width: 1;
     border-style: solid;
     border-radius: 20px;
+    padding: 24px;
+    box-sizing: border-box;
 }
 .image{
     width: 40%;
     height: 50%;
+    min-height: 120px;
 }
 .imagenE{
     width: 100%;
     height: 100%;
     object-fit: contain;
+}
+
+@media (max-width: 900px){
+    .containerButtons{
+        flex-direction: column;
+        min-height: auto;
+    }
+
+    .button1,
+    .containerButtons2{
+        width: 100%;
+    }
+
+    .containerButtons2{
+        gap: 16px;
+    }
+
+    .button{
+        width: calc(50% - 8px);
+        min-height: 220px;
+    }
+}
+
+@media (max-width: 600px){
+    .container{
+        gap: 16px;
+        padding: 14px 12px 24px;
+    }
+
+    .containerButtons{
+        gap: 16px;
+    }
+
+    .button1,
+    .button{
+        border-radius: 16px;
+    }
+
+    .button{
+        width: 100%;
+        min-height: 200px;
+    }
+
+    .image{
+        width: 52%;
+        min-height: 100px;
+    }
+
+    .title{
+        min-height: 120px;
+        padding: 18px 14px;
+    }
+
+    .title h1{
+        font-size: 34px !important;
+        line-height: 1.1;
+    }
+
+    .button1 h1,
+    .button h1{
+        font-size: 20px !important;
+        line-height: 1.2;
+    }
 }
